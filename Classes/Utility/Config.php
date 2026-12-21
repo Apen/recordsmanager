@@ -14,7 +14,6 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
  * For the full copyright and license information, please read the
  * LICENSE.txt file that was distributed with this source code.
  */
-
 use TYPO3\CMS\Core\Resource\Exception\FileDoesNotExistException;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -143,7 +142,7 @@ class Config
                     $record[$fieldName] = $fieldValue;
                 }
 
-                if (trim((string)$record[$fieldName]) === 'N/A') {
+                if (trim((string) $record[$fieldName]) === 'N/A') {
                     $record[$fieldName] = '';
                 }
             }
@@ -203,6 +202,7 @@ class Config
                     (!empty($GLOBALS['TCA'][$table]['columns'][$fieldName]['config']['wizards']['RTE']) || !empty($GLOBALS['TCA'][$table]['columns'][$fieldName]['config']['enableRichtext']))
                 ) {
                     $lCobj = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+                    $lCobj->setRequest($GLOBALS['TYPO3_REQUEST']);
                     $lCobj->start([], '');
                     $record[$fieldName] = $lCobj->parseFunc($record[$fieldName], [], '< lib.parseFunc_RTE');
                 }
@@ -219,7 +219,7 @@ class Config
     {
         $format = $GLOBALS['TYPO3_REQUEST']->getParsedBody()['format'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['format'] ?? null;
         if (!empty($format)) {
-            return (string)$format;
+            return (string) $format;
         }
 
         return 'excel';

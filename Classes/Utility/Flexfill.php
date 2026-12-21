@@ -29,7 +29,10 @@ class Flexfill
         sort($tables);
         $params['items'] = [];
         foreach ($tables as $table) {
-            $params['items'][] = [$table, $table];
+            $params['items'][] = [
+                'label' => $table,
+                'value' => $table,
+            ];
         }
     }
 
@@ -42,7 +45,10 @@ class Flexfill
             while ($row = $statement->fetchAssociative()) {
                 $label = $row['Field'];
                 $value = $row['Field'];
-                $params['items'][] = [$label, $value];
+                $params['items'][] = [
+                    'label' => $label,
+                    'value' => $value,
+                ];
             }
         }
     }
@@ -67,7 +73,10 @@ class Flexfill
             $params['items'] = [];
             foreach ($tableTCA['columns'] as $field => $fieldValue) {
                 if (!GeneralUtility::inList(self::excludeFields, $field)) {
-                    $params['items'][] = [$field, $field];
+                    $params['items'][] = [
+                        'label' => $field,
+                        'value' => $field,
+                    ];
                 }
             }
         }

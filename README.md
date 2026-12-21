@@ -2,7 +2,7 @@
 
 [![Latest Stable Version](https://img.shields.io/packagist/v/apen/recordsmanager?label=version)](https://packagist.org/packages/apen/recordsmanager)
 [![Total Downloads](https://img.shields.io/packagist/dt/apen/recordsmanager)](https://packagist.org/packages/apen/recordsmanager)
-[![TYPO3](https://img.shields.io/badge/TYPO3-12.4-orange.svg?style=flat-square)](https://typo3.org/)
+[![TYPO3](https://img.shields.io/badge/TYPO3-14.3-orange.svg?style=flat-square)](https://typo3.org/)
 [![TYPO3](https://img.shields.io/badge/TYPO3-13.4-orange.svg?style=flat-square)](https://typo3.org/)
 
 >  Add modules to easily manage your records (insert, edit and export in backend/eID) in one place.
@@ -14,7 +14,11 @@ See the screenshots to have an idea of this extension.
 
 Do not hesitate to contact me if you have any good ideas.
 
-This extension work with the last LTS of TYPO3.
+This extension supports TYPO3 13.4 and 14.3 with PHP 8.2 or newer.
+
+## Development
+
+Install the dependencies with `composer install` and run the unit tests with `composer test`.
 
 ## Screenshots
 

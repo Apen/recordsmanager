@@ -12,12 +12,16 @@ namespace Sng\Recordsmanager\Utility;
  */
 
 use TYPO3\CMS\Backend\Routing\UriBuilder;
-use TYPO3\CMS\Core\Information\Typo3Version;
+use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
 use TYPO3\CMS\Core\Localization\LanguageService;
-use TYPO3\CMS\Core\TypoScript\Parser\TypoScriptParser;
+use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Core\TypoScript\AST\AstBuilder;
+use TYPO3\CMS\Core\TypoScript\AST\Node\ChildNode;
+use TYPO3\CMS\Core\TypoScript\AST\Node\NodeInterface;
+use TYPO3\CMS\Core\TypoScript\AST\Node\RootNode;
+use TYPO3\CMS\Core\TypoScript\Tokenizer\LossyTokenizer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
 class Misc
 {
@@ -50,11 +54,29 @@ class Misc
      */
     public static function loadTS(array $conf, string $content): array
     {
-        $tsparser = GeneralUtility::makeInstance(TypoScriptParser::class);
-        $tsparser->setup = $conf;
-        $tsparser->parse($content);
+        $root = new RootNode();
+        self::populateTypoScriptNode($root, $conf);
+        $tokenizer = new LossyTokenizer();
+        $builder = new AstBuilder(new NoopEventDispatcher());
 
-        return $tsparser->setup;
+        return $builder->build($tokenizer->tokenize($content), $root)->toArray();
+    }
+
+    private static function populateTypoScriptNode(NodeInterface $parent, array $configuration): void
+    {
+        foreach ($configuration as $key => $value) {
+            $name = rtrim((string) $key, '.');
+            $node = $parent->getChildByName($name);
+            if ($node === null) {
+                $node = new ChildNode($name);
+                $parent->addChild($node);
+            }
+            if (is_array($value)) {
+                self::populateTypoScriptNode($node, $value);
+            } else {
+                $node->setValue((string) $value);
+            }
+        }
     }
 
     /**
@@ -65,6 +87,7 @@ class Misc
         $tsArray = self::loadTS([], $conf);
         $datas = [];
         $lCobj = GeneralUtility::makeInstance(ContentObjectRenderer::class);
+        $lCobj->setRequest($GLOBALS['TYPO3_REQUEST']);
         foreach ($tsArray as $tsKey => $tsValue) {
             if (substr($tsKey, -1) === '.') {
                 $field = substr($tsKey, 0, -1);
@@ -79,10 +102,10 @@ class Misc
                             case 'intval':
                                 if (is_array($value)) {
                                     foreach ($value as $arrayKey => $arrayValue) {
-                                        $value[$arrayKey] = (int)$arrayValue;
+                                        $value[$arrayKey] = (int) $arrayValue;
                                     }
                                 } else {
-                                    $value = (int)$value;
+                                    $value = (int) $value;
                                 }
 
                                 break;
@@ -108,35 +131,22 @@ class Misc
         $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
         $uri = $uriBuilder->buildUriFromRoute($moduleName, $urlParameters);
 
-        return (string)$uri;
+        return (string) $uri;
     }
 
-    /**
-     * @return TypoScriptFrontendController|LanguageService
-     */
-    public static function getLanguageService()
+    public static function getLanguageService(): LanguageService
     {
-        // fe
-        if (!empty($GLOBALS['TSFE'])) {
-            return $GLOBALS['TSFE'];
-        }
-
-        // be
-        if (!empty($GLOBALS['LANG'])) {
+        if (($GLOBALS['LANG'] ?? null) instanceof LanguageService) {
             return $GLOBALS['LANG'];
         }
 
-        $LANG = GeneralUtility::makeInstance(LanguageService::class);
-        $LANG->init($GLOBALS['BE_USER']->uc['lang']);
-
-        return $LANG;
-    }
-
-    public static function isTypo3V12(): bool
-    {
-        if (GeneralUtility::makeInstance(Typo3Version::class)->getMajorVersion() === 12) {
-            return true;
+        $factory = GeneralUtility::makeInstance(LanguageServiceFactory::class);
+        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        $siteLanguage = $request?->getAttribute('language');
+        if ($siteLanguage !== null) {
+            return $factory->createFromSiteLanguage($siteLanguage);
         }
-        return false;
+
+        return $factory->createFromUserPreferences($GLOBALS['BE_USER'] ?? null);
     }
 }

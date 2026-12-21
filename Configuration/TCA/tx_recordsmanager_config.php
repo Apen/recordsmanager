@@ -48,10 +48,22 @@ $tx_recordsmanager_config = [
                 'renderType' => 'selectSingle',
                 'size' => '1',
                 'items' => [
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.0', 'value' => 0],
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.1', 'value' => 1],
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.2', 'value' => 2],
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.3', 'value' => 3]
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.0',
+                        'value' => 0,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.1',
+                        'value' => 1,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.2',
+                        'value' => 2,
+                    ],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.type.I.3',
+                        'value' => 3,
+                    ]
                 ],
                 'default' => 0
             ]
@@ -132,9 +144,18 @@ $tx_recordsmanager_config = [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
                 'items' => [
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.1', 'value' => 'xml'],
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.2', 'value' => 'csv'],
-                    ['label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.3', 'value' => 'excel'],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.1',
+                        'value' => 'xml',
+                    ],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.2',
+                        'value' => 'csv',
+                    ],
+                    [
+                        'label' => 'LLL:EXT:recordsmanager/Resources/Private/Language/locallang_db.xlf:tx_recordsmanager_config.exportmode.I.3',
+                        'value' => 'excel',
+                    ],
                 ],
                 'default' => 0,
                 'minitems' => 1,
@@ -233,13 +254,23 @@ $tx_recordsmanager_config = [
         ],
     ],
     'types' => [
-        '0' => ['showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,sqlfields,sqlfieldsinsert,extrawhere,extragroupby,extraorderby,extralimit,permsgroup'],
-        '1' => ['showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,sqlfieldsinsert,insertdefaultpid,permsgroup'],
-        '2' => ['showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,exportmode,sqlfields,extrawhere,extragroupby,extraorderby,extralimit,exportfilterfield,dateformat,permsgroup,excludefields,checkpid'],
-        '3' => ['showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,eidkey,sqlfields,extrawhere,extragroupby,extraorderby,extralimit,dateformat,excludefields,hidefields,extrats,authlogin,authpassword']
+        '0' => [
+            'showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,sqlfields,sqlfieldsinsert,extrawhere,extragroupby,extraorderby,extralimit,permsgroup',
+        ],
+        '1' => [
+            'showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,sqlfieldsinsert,insertdefaultpid,permsgroup',
+        ],
+        '2' => [
+            'showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,exportmode,sqlfields,extrawhere,extragroupby,extraorderby,extralimit,exportfilterfield,dateformat,permsgroup,excludefields,checkpid',
+        ],
+        '3' => [
+            'showitem' => 'hidden,--palette--;;1,title,--palette--,type,--palette--,sqltable,--palette--,eidkey,sqlfields,extrawhere,extragroupby,extraorderby,extralimit,dateformat,excludefields,hidefields,extrats,authlogin,authpassword',
+        ]
     ],
     'palettes' => [
-        '1' => ['showitem' => '']
+        '1' => [
+            'showitem' => '',
+        ]
     ]
 ];
 

@@ -39,7 +39,7 @@ class ExportController extends AbstractController
 
         $this->buildCalendar();
         $query = $this->buildQuery();
-        $query->setCheckPids((bool)$this->currentConfig['checkpid']);
+        $query->setCheckPids((bool) $this->currentConfig['checkpid']);
         $query->setConfig($this->currentConfig);
         $query->setExportMode(true);
         $this->buildPagination($query, $currentPage);
@@ -51,7 +51,9 @@ class ExportController extends AbstractController
         // params for pagination
         $this->moduleTemplate->assign(
             'additionalParams',
-            ['tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport' => ($this->request->getArguments()['tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport'] ?? [])]
+            [
+                'tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport' => ($this->request->getArguments()['tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport'] ?? []),
+            ]
         );
         $this->moduleTemplate->assign('overwriteDemand', $this->request->getArguments()['tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport']['overwriteDemand'] ?? []);
 
@@ -98,9 +100,6 @@ class ExportController extends AbstractController
         return $urlsExport;
     }
 
-    /**
-     * Get export url
-     */
     public function getExportUrl(string $mode): string
     {
         $argKey = 'tx_recordsmanager_txrecordsmanagerm1_recordsmanagerexport';
@@ -176,9 +175,6 @@ class ExportController extends AbstractController
         return $queryObject;
     }
 
-    /**
-     * Export to XML
-     */
     public function exportToXML(Query $query, bool $forceDisplay = false): void
     {
         $rows = $query->getRows();
@@ -188,7 +184,9 @@ class ExportController extends AbstractController
             0,
             'records',
             0,
-            ['useIndexTagForNum' => $query->getFrom()]
+            [
+                'useIndexTagForNum' => $query->getFrom(),
+            ]
         );
         if (!$forceDisplay) {
             $filename = 'TYPO3_' . $query->getFrom() . '_export_' . date('dmy-Hi') . '.xml';
@@ -202,9 +200,6 @@ class ExportController extends AbstractController
         echo mb_convert_encoding($xmlData, 'ISO-8859-1', 'UTF-8');
     }
 
-    /**
-     * Export to CSV
-     */
     public function exportToCSV(Query $query, bool $forceDisplay = false): void
     {
         $rowArr = [];
@@ -212,7 +207,7 @@ class ExportController extends AbstractController
 
         foreach ($rows as $row) {
             // utf8 with BOM for Excel
-            $rowArr[] = chr(0xEF) . chr(0xBB) . chr(0xBF) . mb_convert_encoding(self::cleanString(CsvUtility::csvValues($row), true));
+            $rowArr[] = chr(0xEF) . chr(0xBB) . chr(0xBF) . mb_convert_encoding(self::cleanString(CsvUtility::csvValues($row), true), 'UTF-8', 'ISO-8859-1');
         }
         if (!$forceDisplay) {
             $filename = 'TYPO3_' . $query->getFrom() . '_export_' . date('dmy-Hi') . '.csv';
@@ -227,8 +222,6 @@ class ExportController extends AbstractController
     }
 
     /**
-     * Export to Excel
-     *
      * @return never
      */
     public function exportToEXCEL(Query $query): void
@@ -247,9 +240,6 @@ class ExportController extends AbstractController
         exit;
     }
 
-    /**
-     * Clean a string
-     */
     public function cleanString(string $string, bool $deleteLr = false): string
     {
         $quotes = [

@@ -75,9 +75,6 @@ class EditController extends AbstractController
         return $queryObject;
     }
 
-    /**
-     * Get return url
-     */
     public function getReturnUrl(): string
     {
         $this->request->getArguments();

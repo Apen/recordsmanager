@@ -74,7 +74,7 @@ class UpdateChangelog
     }
 }
 
-call_user_func(static function () : void {
+call_user_func(static function (): void {
     $changelog = new UpdateChangelog();
     $changelog->generate();
 });

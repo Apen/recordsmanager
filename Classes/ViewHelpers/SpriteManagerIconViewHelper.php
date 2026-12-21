@@ -11,9 +11,8 @@ namespace Sng\Recordsmanager\ViewHelpers;
  * LICENSE.txt file that was distributed with this source code.
  */
 
-use Sng\Recordsmanager\Utility\Misc;
-use TYPO3\CMS\Core\Imaging\Icon;
 use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3\CMS\Core\Imaging\IconSize;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
@@ -31,18 +30,11 @@ class SpriteManagerIconViewHelper extends AbstractViewHelper
      */
     protected $escapeOutput = false;
 
-    /**
-     * Initialize arguments.
-     */
     public function initializeArguments(): void
     {
         parent::initializeArguments();
         $this->registerArgument('iconName', 'string', 'as', true);
-        if (Misc::isTypo3V12()) {
-            $this->registerArgument('size', 'integer', 'size', false, \TYPO3\CMS\Core\Imaging\Icon::SIZE_SMALL);
-        } else {
-            $this->registerArgument('size', 'integer', 'size', false, \TYPO3\CMS\Core\Imaging\IconSize::SMALL);
-        }
+        $this->registerArgument('size', 'string', 'size', false, IconSize::SMALL->value);
     }
 
     /**
@@ -52,6 +44,6 @@ class SpriteManagerIconViewHelper extends AbstractViewHelper
     {
         $iconFactory = GeneralUtility::makeInstance(IconFactory::class);
 
-        return (string)$iconFactory->getIcon($this->arguments['iconName'], $this->arguments['size']);
+        return (string) $iconFactory->getIcon($this->arguments['iconName'], IconSize::from($this->arguments['size']));
     }
 }

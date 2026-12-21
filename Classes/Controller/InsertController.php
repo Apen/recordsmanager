@@ -64,7 +64,11 @@ class InsertController extends AbstractController
             $rootlineUtility = GeneralUtility::makeInstance(RootlineUtility::class, $pid['pid']);
             $rootline = $rootlineUtility->get();
             $path = $this->getPathFromRootline($rootline, 30);
-            $pidsFind[] = ['pid' => $pid['pid'], 'path' => $path, 'nbrecords' => $pid['nbrecords']];
+            $pidsFind[] = [
+                'pid' => $pid['pid'],
+                'path' => $path,
+                'nbrecords' => $pid['nbrecords'],
+            ];
         }
 
         // Admin specified PIDs
@@ -92,7 +96,11 @@ class InsertController extends AbstractController
                 $rootlineUtility = GeneralUtility::makeInstance(RootlineUtility::class, $pid['uid']);
                 $rootline = $rootlineUtility->get();
                 $path = $this::getPathFromRootline($rootline, 30);
-                $pidsAdmin[] = ['pid' => $pid['uid'], 'path' => $path, 'nbrecords' => $nb];
+                $pidsAdmin[] = [
+                    'pid' => $pid['uid'],
+                    'path' => $path,
+                    'nbrecords' => $nb,
+                ];
             }
         }
 
@@ -109,7 +117,6 @@ class InsertController extends AbstractController
             $disableFields = implode(',', Flexfill::getDiffFieldsFromTable($this->currentConfig['sqltable'], $this->currentConfig['sqlfieldsinsert']));
         }
         $this->moduleTemplate->assign('disableFields', $disableFields);
-
 
         return $this->moduleTemplate->renderResponse('Insert/Index');
     }

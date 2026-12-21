@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="../vendor/autoload.php" colors="true" cacheResult="false" failOnWarning="true" failOnRisky="true">
+    <testsuites>
+        <testsuite name="RecordsManager unit tests">
+            <directory>../Tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

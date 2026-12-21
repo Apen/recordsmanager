@@ -18,9 +18,8 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Sng\Recordsmanager\Controller\ExportController;
 use Sng\Recordsmanager\Utility\Config;
 use Sng\Recordsmanager\Utility\Query;
-use TYPO3\CMS\Core\Imaging\IconFactory;
+use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
-use TYPO3\CMS\Core\Messaging\FlashMessageService;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
@@ -45,11 +44,12 @@ class RecordsmanagerMiddleware implements MiddlewareInterface
             return $handler->handle($request);
         }
 
+        $GLOBALS['TYPO3_REQUEST'] = $request;
+
         if (!isset($GLOBALS['LANG'])) {
             $languageServiceFactory = GeneralUtility::makeInstance(
                 LanguageServiceFactory::class
             );
-            $request = $GLOBALS['TYPO3_REQUEST'];
             $GLOBALS['LANG'] = $languageServiceFactory->createFromSiteLanguage(
                 $request->getAttribute('language')
                 ?? $request->getAttribute('site')->getDefaultLanguage()
@@ -87,7 +87,7 @@ class RecordsmanagerMiddleware implements MiddlewareInterface
     {
         $config = $GLOBALS['TYPO3_REQUEST']->getParsedBody()['recordsmanagerkey'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['recordsmanagerkey'] ?? null;
         if (!empty($config)) {
-            return (string)$config;
+            return (string) $config;
         }
 
         die('You need to specify a tx_recordsmanager_config eidkey in a config url parameter (&eidkey=x)');
@@ -102,8 +102,7 @@ class RecordsmanagerMiddleware implements MiddlewareInterface
         $controller = GeneralUtility::makeInstance(
             ExportController::class,
             GeneralUtility::makeInstance(PageRenderer::class),
-            GeneralUtility::makeInstance(IconFactory::class),
-            GeneralUtility::makeInstance(FlashMessageService::class),
+            GeneralUtility::makeInstance(ModuleTemplateFactory::class),
         );
 
         header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -131,9 +130,6 @@ class RecordsmanagerMiddleware implements MiddlewareInterface
         }
     }
 
-    /**
-     * Export to JSON
-     */
     public function exportToJson(Query $query): void
     {
         echo json_encode($query->getRows(), JSON_THROW_ON_ERROR);
@@ -150,19 +146,19 @@ class RecordsmanagerMiddleware implements MiddlewareInterface
         $queryObject->buildQuery();
 
         if (trim($this->currentConfig['extralimit']) === '' && (($GLOBALS['TYPO3_REQUEST']->getParsedBody()['limit'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['limit'] ?? null) ?? false)) {
-            $queryObject->setLimit((int)($GLOBALS['TYPO3_REQUEST']->getParsedBody()['limit'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['limit'] ?? null));
+            $queryObject->setLimit((int) ($GLOBALS['TYPO3_REQUEST']->getParsedBody()['limit'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['limit'] ?? null));
         }
 
         if (($GLOBALS['TYPO3_REQUEST']->getParsedBody()['pid'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['pid'] ?? null) ?? false) {
-            $queryObject->setWhere($queryObject->getWhere() . ' AND pid=' . (int)($GLOBALS['TYPO3_REQUEST']->getParsedBody()['pid'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['pid'] ?? null));
+            $queryObject->setWhere($queryObject->getWhere() . ' AND pid=' . (int) ($GLOBALS['TYPO3_REQUEST']->getParsedBody()['pid'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['pid'] ?? null));
         }
 
         if (trim($this->currentConfig['exportfilterfield'] ?? '') !== '' && (($GLOBALS['TYPO3_REQUEST']->getParsedBody()['start'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['start'] ?? null) ?? false)) {
-            $queryObject->setWhere($queryObject->getWhere() . ' AND ' . $this->currentConfig['exportfilterfield'] . '>=' . (int)($GLOBALS['TYPO3_REQUEST']->getParsedBody()['start'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['start'] ?? null));
+            $queryObject->setWhere($queryObject->getWhere() . ' AND ' . $this->currentConfig['exportfilterfield'] . '>=' . (int) ($GLOBALS['TYPO3_REQUEST']->getParsedBody()['start'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['start'] ?? null));
         }
 
         if (trim($this->currentConfig['exportfilterfield'] ?? '') !== '' && (($GLOBALS['TYPO3_REQUEST']->getParsedBody()['end'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['end'] ?? null) ?? false)) {
-            $queryObject->setWhere($queryObject->getWhere() . ' AND ' . $this->currentConfig['exportfilterfield'] . '<=' . (int)($GLOBALS['TYPO3_REQUEST']->getParsedBody()['end'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['end'] ?? null));
+            $queryObject->setWhere($queryObject->getWhere() . ' AND ' . $this->currentConfig['exportfilterfield'] . '<=' . (int) ($GLOBALS['TYPO3_REQUEST']->getParsedBody()['end'] ?? $GLOBALS['TYPO3_REQUEST']->getQueryParams()['end'] ?? null));
         }
 
         return $queryObject;

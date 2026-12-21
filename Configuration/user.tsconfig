@@ -1,3 +1,1 @@
-
-    options.saveDocNew.tx_recordsmanager_config=1
-
+options.saveDocNew.tx_recordsmanager_config = 1

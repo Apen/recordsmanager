@@ -32,9 +32,6 @@ class DateViewHelper extends AbstractFormFieldViewHelper
      */
     protected $tagName = 'input';
 
-    /**
-     * Initialize the arguments.
-     */
     public function initializeArguments(): void
     {
         parent::initializeArguments();
