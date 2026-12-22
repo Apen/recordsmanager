@@ -31,7 +31,7 @@ class ExportController extends AbstractController
         $this->createMenu('index', $allConfigs);
 
         if (empty($allConfigs)) {
-            return $this->htmlResponse(null);
+            return $this->moduleTemplate->renderResponse('Export/Empty');
         }
 
         $this->currentConfig = $allConfigs[0];
